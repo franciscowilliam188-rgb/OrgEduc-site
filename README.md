@@ -1,11 +1,26 @@
-# OrgEduc - Banco de dados
+# OrgEduc - Gestão de Redes
 
-Script PostgreSQL do banco de dados do sistema OrgEduc (documentação as-built de rede estruturada).
+Sistema web de documentação as-built de rede estruturada, feito para a EEEP Rita Aguiar Barbosa.
+Registra a cadeia completa: ponto de rede > patch panel/porta > porta do switch > categoria do cabo.
 
-## Tabelas
-`setor`, `categoria_cabo`, `patch_panel`, `switch_rede`, `ponto_rede`, `maquina`, `enlace`, `limite_norma`, `teste_certificacao` e a visão `vw_inventario`.
+Equipe: Francisco William, Francisco Italo, Carlos Eduardo Saboia e Witalo.
 
-## Como usar
-No **SQL Editor** do Supabase (ou em qualquer PostgreSQL), crie uma query nova, cole o conteúdo de `banco_orgeduc_postgres.sql` e execute.
+## Funcionalidades
+- Cadastro de setores, patch panels, switches e categorias de cabo
+- Cadastro de pontos de rede e das máquinas (notebooks e PCs)
+- Gerador de etiquetas de identificação
+- Testes de certificação com validação automática PASS/FAIL
+- Diagrama de topologia gerado automaticamente a partir do banco
+- Consulta ao banco de dados e exportação do script SQL
 
-O site do projeto fica no repositório `orgeduc-site`.
+## Tecnologias
+Python, Flask e SQLite.
+
+## Como rodar
+    py -m pip install flask
+    py app.py
+
+Abra http://127.0.0.1:5000
+
+## Banco de dados
+O script PostgreSQL fica no repositório orgeduc-banco.
