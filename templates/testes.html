@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block c %}<h2>Testes de certificação</h2>
+{% if msg %}<div class="card"><span class="tag {{ msg[0] }}">{{ msg[0] }}</span> {{ msg[1] }}</div>{% endif %}
+<div class="card"><form method="post" class="grid">
+<label>Enlace<select name="enlace_id">{% for e in lista %}<option value="{{ e.id }}">{{ e.ponto }} ({{ e.cod_pp }}, {{ e.cat }})</option>{% endfor %}</select></label>
+<label>Parâmetro<select name="parametro">{% for p in params %}<option>{{ p.parametro }}</option>{% endfor %}</select></label>
+<label>Valor medido<input name="valor" required></label><label>Técnico<input name="tecnico" required></label>
+<button>Registrar (PASS/FAIL automático)</button></form></div>
+<div class="card wrap"><table><tr><th>Data</th><th>Ponto</th><th>Parâmetro</th><th>Medido</th><th>Limite</th><th>Resultado</th><th>Técnico</th></tr>
+{% for t in hist %}<tr><td>{{ t.data }}</td><td>{{ t.ponto }}</td><td>{{ t.parametro }}</td><td>{{ t.valor }}</td><td>{{ t.limite }}</td>
+<td><span class="tag {{ t.resultado }}">{{ t.resultado }}</span></td><td>{{ t.tecnico }}</td></tr>
+{% else %}<tr><td colspan="7">Nenhum teste registrado ainda.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block c %}<h2>Máquinas</h2>
+
+{% if erro %}<div class="err">{{ erro }}</div>{% endif %}
+<div class="kpis"><div class="card"><b>{{ lista|length }}</b>máquinas</div><div class="card"><b>{{ totais['Notebook'] }}</b>notebooks</div>
+<div class="card"><b>{{ totais['PC novo'] }}</b>PCs novos</div><div class="card"><b>{{ totais['PC reaproveitado'] }}</b>PCs reaproveitados</div></div>
+<div class="card"><b>Nova máquina</b><br><br><form method="post" class="grid">
+<label>Nome da máquina<input name="nome" required placeholder="LEI1-PC01"></label>
+<label>Tipo<select name="tipo"><option>Notebook</option><option>PC novo</option><option>PC reaproveitado</option></select></label>
+<label>Setor<select name="setor_id">{% for s in setores %}<option value="{{ s.id }}">{{ s.nome }}</option>{% endfor %}</select></label>
+<label>Ponto de rede (opcional)<select name="ponto_id"><option value="">Sem ponto</option>{% for p in livres %}<option value="{{ p.id }}">{{ p.codigo }}</option>{% endfor %}</select></label>
+<label>Patrimônio<input name="patrimonio"></label><label>Observação<input name="observacao"></label><button>Salvar máquina</button></form></div>
+<div class="card wrap"><table><tr><th>Nome</th><th>Tipo</th><th>Setor</th><th>Ponto de rede</th><th>Patrimônio</th><th>Observação</th><th></th></tr>
+{% for m in lista %}<tr><td>{{ m.nome }}</td><td>{{ m.tipo }}</td><td>{{ m.setor }}</td><td>{{ m.ponto or '-' }}</td><td>{{ m.patrimonio or '' }}</td><td>{{ m.observacao or '' }}</td>
+<td><form method="post" action="{{ url_for('excluir', tabela='maquinas', i=m.id) }}" onsubmit="return confirm('Excluir {{ m.nome }}?')"><button style="background:#d93f3f;padding:4px 10px">Excluir</button></form></td></tr>
+{% else %}<tr><td colspan="7">Nenhuma máquina cadastrada ainda.</td></tr>{% endfor %}</table></div>{% endblock %}

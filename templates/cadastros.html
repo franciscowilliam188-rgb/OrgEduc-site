@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block c %}<h2>Cadastros</h2>
+{% if erro %}<div class="err">{{ erro }}</div>{% endif %}
+
+<div class="card"><b>Setores (salas)</b><br><br><form method="post" class="grid"><input type="hidden" name="acao" value="setor">
+<label>Nome do setor<input name="nome" required placeholder="Laboratório de Hardware"></label><button>Adicionar setor</button></form>
+<div class="wrap"><table>{% for s in setores %}<tr><td>{{ s.nome }}</td><td style="width:90px"><form method="post" action="{{ url_for('excluir', tabela='setores', i=s.id) }}"><button style="background:#d93f3f;padding:4px 10px">Excluir</button></form></td></tr>{% else %}<tr><td>Nenhum setor ainda.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><b>Patch panels</b><br><br><form method="post" class="grid"><input type="hidden" name="acao" value="pp">
+<label>Nome<input name="nome" required placeholder="PP01"></label><label>Rack<input name="rack" placeholder="RACK-CENTRAL"></label>
+<label>Qtd. de portas<input name="qtd_portas" type="number" min="1" value="24" required></label><button>Adicionar patch panel</button></form>
+<div class="wrap"><table>{% for p in pps %}<tr><td>{{ p.nome }}</td><td>{{ p.rack }}</td><td>{{ p.qtd_portas }} portas</td><td style="width:90px"><form method="post" action="{{ url_for('excluir', tabela='patch_panels', i=p.id) }}"><button style="background:#d93f3f;padding:4px 10px">Excluir</button></form></td></tr>{% else %}<tr><td>Nenhum patch panel ainda.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><b>Switches</b><br><br><form method="post" class="grid"><input type="hidden" name="acao" value="sw">
+<label>Nome<input name="nome" required placeholder="SW01"></label><label>Modelo<input name="modelo"></label><label>Rack<input name="rack" placeholder="RACK-CENTRAL"></label>
+<label>Qtd. de portas<input name="qtd_portas" type="number" min="1" value="24" required></label><button>Adicionar switch</button></form>
+<div class="wrap"><table>{% for s in sws %}<tr><td>{{ s.nome }}</td><td>{{ s.modelo }}</td><td>{{ s.qtd_portas }} portas</td><td style="width:90px"><form method="post" action="{{ url_for('excluir', tabela='switches', i=s.id) }}"><button style="background:#d93f3f;padding:4px 10px">Excluir</button></form></td></tr>{% else %}<tr><td>Nenhum switch ainda.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><b>Categorias de cabo</b><br><br><form method="post" class="grid"><input type="hidden" name="acao" value="cat">
+<label>Nome<input name="nome" required placeholder="Cat7"></label><button>Adicionar categoria</button></form>
+<div class="wrap"><table>{% for c in cats %}<tr><td>{{ c.nome }}</td><td style="width:90px"><form method="post" action="{{ url_for('excluir', tabela='categorias_cabo', i=c.id) }}"><button style="background:#d93f3f;padding:4px 10px">Excluir</button></form></td></tr>{% endfor %}</table></div>
+</div>{% endblock %}

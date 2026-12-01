@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block c %}<h2>Início</h2>
+<p class="sub">Documentação as-built da rede: do ponto de rede até a porta do switch.</p>
+<div class="kpis"><div class="card"><b>{{ total }}</b>pontos de rede</div><div class="card"><b>{{ maq }}</b>máquinas</div>
+<div class="card"><b style="color:var(--ok)">{{ cont['PASS'] }}</b>aprovados</div><div class="card"><b style="color:var(--bad)">{{ cont['FAIL'] }}</b>reprovados</div>
+<div class="card"><b>{{ cont['SEM TESTE'] }}</b>sem teste</div></div>
+{% if total %}<div class="card"><b>Certificação da rede</b>
+<div class="barra"><i class="p" style="width:{{ 100*cont['PASS']/total }}%"></i><i class="f" style="width:{{ 100*cont['FAIL']/total }}%"></i></div>
+<small style="color:var(--cinza)">{{ cont['PASS'] + cont['FAIL'] }} de {{ total }} pontos já testados</small></div>
+{% endif %}
+<div class="card"><form method="get" class="grid"><label>Buscar um ponto ou uma porta (ex.: PP01-P02, LAB-01)
+<input name="busca" value="{{ busca }}"></label><button>Buscar</button></form>
+{% if busca %}<div class="wrap"><table><tr><th>Ponto</th><th>Setor</th><th>Patch panel</th><th>Switch</th><th>Cabo</th><th>Status</th></tr>
+{% for e in achados %}<tr><td>{{ e.ponto }}</td><td>{{ e.setor }}</td><td>{{ e.cod_pp }}</td><td>{{ e.cod_sw }}</td><td>{{ e.cat }}</td>
+<td><span class="tag {{ e.status.split()[0] }}">{{ e.status }}</span></td></tr>
+{% else %}<tr><td colspan="6">Nada encontrado para "{{ busca }}".</td></tr>{% endfor %}</table></div>{% endif %}</div>{% endblock %}

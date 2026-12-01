@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block c %}<h2>Banco de dados</h2>
+<p>SQLite · arquivo <code>orgeduc.db</code> · <a href="{{ url_for('banco_exportar') }}">Baixar script SQL completo</a></p>
+<div class="kpis">{% for n, q in resumo %}<a href="{{ url_for('banco', t=n) }}" style="text-decoration:none;color:inherit">
+<div class="card" style="{{ 'border-color:var(--acc);border-width:2px' if n==t }}"><b>{{ q }}</b>{{ n }}</div></a>{% endfor %}</div>
+<div class="card wrap"><b>Estrutura de {{ t }}</b><br><br><table><tr><th>Coluna</th><th>Tipo</th><th>Chave primária</th><th>Obrigatório</th><th>Referencia (chave estrangeira)</th></tr>
+{% for c in cols %}<tr><td>{{ c['name'] }}</td><td>{{ c['type'] }}</td><td>{{ 'sim' if c['pk'] else '' }}</td><td>{{ 'sim' if c['notnull'] else '' }}</td><td>{{ fks.get(c['name'], '') }}</td></tr>{% endfor %}</table></div>
+<div class="card wrap"><b>Dados de {{ t }}</b> ({{ rows|length }} linhas)<br><br><table><tr>{% for c in cols %}<th>{{ c['name'] }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for c in cols %}<td>{{ r[c['name']] if r[c['name']] is not none else '' }}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ cols|length }}">Tabela vazia.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,7 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrgEduc | Gestão de Redes</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><div class="brand"><h1>OrgEduc</h1><small>Gestão de redes</small></div>
+{% for k,n in [('inicio','Início'),('cadastros','Cadastros'),('inventario','Pontos de rede'),('maquinas','Máquinas'),('etiquetas','Etiquetas'),('testes','Testes de certificação'),('limites','Limites da norma'),('topologia','Topologia'),('banco','Banco de dados')] %}
+<a class="{{ 'on' if pg==k }}" href="{{ url_for(k) }}">{{ n }}</a>{% endfor %}
+<div class="escola">EEEP Rita Aguiar Barbosa<br>Cabeamento estruturado</div></nav>
+<main>{% if request.args.get('erro') %}<div class="err">{{ request.args.get('erro') }}</div>{% endif %}{% block c %}{% endblock %}</main></body></html>

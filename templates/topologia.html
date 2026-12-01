@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}<h2>Topologia</h2>
+<p>Gerada automaticamente do banco. Verde = PASS, vermelho = FAIL, cinza = sem teste.</p>
+<div class="card wrap">{{ svg|safe if svg else 'Cadastre pontos no Inventário para gerar o diagrama.' }}</div>{% endblock %}

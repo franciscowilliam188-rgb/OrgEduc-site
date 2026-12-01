@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block c %}<h2>Limites da norma</h2>
+<p class="sub">Valores usados para decidir PASS ou FAIL em cada teste.</p>
+{% if erro %}<div class="err">{{ erro }}</div>{% endif %}
+
+<div class="card"><b>Novo limite</b><br><br><form method="post" class="grid"><input type="hidden" name="acao" value="novo">
+<label>Categoria<select name="categoria_id">{% for c in cats %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}</select></label>
+<label>Parâmetro<input name="parametro" list="sug" required placeholder="Comprimento"></label>
+<datalist id="sug"><option>Comprimento</option><option>NEXT @100MHz</option><option>Perda de inserção @100MHz</option><option>Return loss @100MHz</option></datalist>
+<label>Tipo<select name="tipo"><option value="max">máximo</option><option value="min">mínimo</option></select></label>
+<label>Limite<input name="limite" required placeholder="90"></label><label>Unidade<input name="unidade" placeholder="m"></label><button>Adicionar limite</button></form></div>
+<div class="card wrap"><table><tr><th>Categoria</th><th>Parâmetro</th><th>Tipo</th><th>Limite</th><th></th></tr>
+{% for l in lim %}<tr><td>{{ l.cat }}</td><td style="font-family:inherit;font-weight:400">{{ l.parametro }}</td><td style="font-family:inherit;font-weight:400">{{ 'máximo' if l.tipo=='max' else 'mínimo' }}</td>
+<td style="font-family:inherit;font-weight:400"><form method="post" class="inline"><input type="hidden" name="acao" value="salvar"><input type="hidden" name="id" value="{{ l.id }}">
+<input name="limite" value="{{ l.limite }}"> {{ l.unidade }} <button>Salvar</button></form></td>
+<td><form method="post" class="exc"><input type="hidden" name="acao" value="excluir"><input type="hidden" name="id" value="{{ l.id }}"><button>Excluir</button></form></td></tr>
+{% else %}<tr><td colspan="5">Nenhum limite cadastrado.</td></tr>{% endfor %}</table></div>{% endblock %}

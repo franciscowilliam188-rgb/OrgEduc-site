@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h2>Etiquetas</h2>
+<p class="noprint">Nomenclatura: ponto <code>SETOR-NN</code>, patch panel <code>PPnn-Pnn</code>, switch <code>SWnn-Pnn</code>. Cada cabo tem uma etiqueta em cada ponta. <button onclick="print()">Imprimir</button></p>
+<div class="labels">{% for e in lista %}
+<div class="label"><div class="end">PONTA DA PAREDE</div><div class="big">{{ e.ponto }}</div><div class="sm">{{ e.cod_pp }} → {{ e.cod_sw }}</div><div class="sm">{{ e.cat }}</div></div>
+<div class="label"><div class="end">PONTA DO PATCH PANEL</div><div class="big">{{ e.cod_pp }}</div><div class="sm">{{ e.ponto }} | {{ e.cod_sw }}</div><div class="sm">{{ e.cat }}</div></div>
+{% endfor %}</div>{% endblock %}

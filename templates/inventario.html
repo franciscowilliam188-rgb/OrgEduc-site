@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block c %}<h2>Pontos de rede</h2>
+<div class="card"><b>Novo ponto de rede</b><br><br>{% if erro %}<div class="err">{{ erro }}</div>{% endif %}
+<form method="post" class="grid">
+<label>Código do ponto<input name="codigo" required placeholder="LAB-05"></label>
+<label>Setor<select name="setor_id">{% for s in setores %}<option value="{{ s.id }}">{{ s.nome }}</option>{% endfor %}</select></label>
+<label>Localização<input name="localizacao"></label>
+<label>Patch panel<select name="pp_id">{% for p in pps %}<option value="{{ p.id }}">{{ p.nome }}</option>{% endfor %}</select></label>
+<label>Porta do patch panel<input type="number" name="pp_porta" min="1" required></label>
+<label>Switch<select name="sw_id">{% for s in sws %}<option value="{{ s.id }}">{{ s.nome }}</option>{% endfor %}</select></label>
+<label>Porta do switch<input type="number" name="sw_porta" min="1" required></label>
+<label>Categoria do cabo<select name="categoria_id">{% for c in cats %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}</select></label>
+<label>Comprimento (m)<input name="comprimento_m" type="number" step="0.1"></label><button>Salvar ponto</button></form></div>
+<div class="card wrap"><table><tr><th>Ponto</th><th>Setor</th><th>Patch panel / porta</th><th>Switch / porta</th><th>Cabo</th><th>Metros</th><th>Status</th><th></th></tr>
+{% for e in lista %}<tr><td>{{ e.ponto }}</td><td>{{ e.setor }}</td><td>{{ e.cod_pp }}</td><td>{{ e.cod_sw }}</td><td>{{ e.cat }}</td><td>{{ e.comprimento_m or '-' }}</td>
+<td><span class="tag {{ e.status.split()[0] }}">{{ e.status }}</span></td>
+<td><form method="post" action="{{ url_for('excluir', tabela='pontos_rede', i=e.ponto_id) }}" onsubmit="return confirm('Excluir {{ e.ponto }} e seus testes?')"><button style="background:#d93f3f;padding:4px 10px">Excluir</button></form></td></tr>
+{% else %}<tr><td colspan="8">Nenhum ponto cadastrado ainda.</td></tr>{% endfor %}</table></div>{% endblock %}
