@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+orgeduc.db
+orgeduc.db.novo
+venv/
+.venv/
+.vscode/
